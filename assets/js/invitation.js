@@ -52,6 +52,7 @@ function finishOpening() {
   document.getElementById('hero-title').focus({ preventScroll: true });
   revealContent();
   syncMemberAnimation();
+  syncLocationVideo();
 }
 
 function openInvitation() {
@@ -83,6 +84,7 @@ function showIntro() {
   matrix.start();
   openButton.focus({ preventScroll: true });
   syncMemberAnimation();
+  syncLocationVideo();
 }
 
 openButton.addEventListener('click', openInvitation);
@@ -192,6 +194,7 @@ window.addEventListener('pageshow', resetMemberOffset);
 // Keep the video box in the layout, but fetch its poster only near the viewport.
 const videoTemplate = document.getElementById('location-video');
 const locationVideo = videoTemplate.content.querySelector('video').cloneNode(true);
+locationVideo.muted = true;
 const videoPoster = locationVideo.getAttribute('poster');
 locationVideo.removeAttribute('poster');
 videoTemplate.replaceWith(locationVideo);
@@ -203,6 +206,44 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '1200px 0px' });
   videoObserver.observe(locationVideo);
 } else locationVideo.poster = videoPoster;
+
+let videoIsVisible = false;
+let videoPausedByUser = false;
+function canAutoplayLocationVideo() {
+  return videoIsVisible && intro.hidden && !document.hidden && !motionPreference.matches;
+}
+function syncLocationVideo() {
+  if (!canAutoplayLocationVideo()) {
+    locationVideo.pause();
+    return;
+  }
+  if (!videoPausedByUser && !locationVideo.ended && locationVideo.paused) {
+    // Browsers may decline autoplay; native controls remain available.
+    locationVideo.play().catch(() => {});
+  }
+}
+locationVideo.addEventListener('pause', () => {
+  if (canAutoplayLocationVideo() && !locationVideo.ended) videoPausedByUser = true;
+});
+locationVideo.addEventListener('play', () => { videoPausedByUser = false; });
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    videoIsVisible = entry.isIntersecting && entry.intersectionRatio >= .25;
+    syncLocationVideo();
+  }, { threshold: .25 }).observe(locationVideo);
+} else {
+  const updateVideoVisibility = () => {
+    const box = locationVideo.getBoundingClientRect();
+    const visibleHeight = Math.min(box.bottom, innerHeight) - Math.max(box.top, 0);
+    videoIsVisible = visibleHeight >= box.height * .25;
+    syncLocationVideo();
+  };
+  window.addEventListener('scroll', updateVideoVisibility, { passive: true });
+  window.addEventListener('resize', updateVideoVisibility);
+  updateVideoVisibility();
+}
+document.addEventListener('visibilitychange', syncLocationVideo);
+motionPreference.addEventListener('change', syncLocationVideo);
 
 replayButton.hidden = false;
 showIntro();
@@ -241,6 +282,7 @@ window.addEventListener('pagehide', () => {
   openingEffect.stop();
   matrix.stop();
   stopMemberAnimation();
+  locationVideo.pause();
   clearInterval(countdownTimer);
 });
 document.addEventListener('visibilitychange', () => {
@@ -251,4 +293,5 @@ window.addEventListener('pageshow', (event) => {
   if (!intro.hidden) matrix.start();
   syncCountdown();
   syncMemberAnimation();
+  syncLocationVideo();
 });

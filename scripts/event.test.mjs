@@ -16,7 +16,7 @@ test('calendar preserves the exact event time and valid Cyrillic folding', () =>
   const result = calendarFile(new Date('2026-11-27T00:00:00Z'));
   const unfolded = result.replaceAll('\r\n ', '');
   assert.ok(unfolded.includes('DTSTART:20261130T233000Z\r\n'));
-  assert.ok(unfolded.includes('DTEND:20261201T023000Z\r\n'));
+  assert.ok(unfolded.includes('DTEND:20261201T033000Z\r\n'));
   assert.ok(unfolded.includes(`SUMMARY:${event.title}\r\n`));
   assert.ok(unfolded.includes('Gumuda restaurant\\, Gumuda Plaza\\, 12-р давхар'));
   assert.ok(result.endsWith('END:VCALENDAR\r\n'));

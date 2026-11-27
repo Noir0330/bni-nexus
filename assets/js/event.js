@@ -1,7 +1,7 @@
 export const event = Object.freeze({
   title: "BNI NEXUS салбарын WEEKLY MEETING",
   start: "2026-12-01T07:30:00+08:00",
-  end: "2026-12-01T10:30:00+08:00",
+  end: "2026-12-01T11:30:00+08:00",
   location: "Gumuda restaurant, Gumuda Plaza, 12-р давхар, Хавдар судлалын үндэсний төвийн зүүн талд",
   sourceUrl: "https://bniyarmag.mn/mega-visitor-day",
 });

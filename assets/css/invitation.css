@@ -138,7 +138,7 @@ p + p { margin-top: 18px; }
 .location-address p + p { margin-top: 5px; color: var(--muted); font-size: .875rem; line-height: 1.55; }
 .location-media { position: relative; width: 100%; min-height: 0; overflow: hidden; border: 1px solid #e6b8c03d; border-radius: 3px 3px 0 0; background: #090205; box-shadow: 0 24px 70px #05010245; }
 .location-media::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 65%, #10060859); box-shadow: inset 0 0 0 1px #ffffff0a; }
-.location-media video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 28%; background: #090205; }
+.location-media video { display: block; width: 100%; max-width: 320px; height: auto; margin-inline: auto; aspect-ratio: 320 / 568; object-fit: contain; object-position: center; background: #090205; }
 .location-details { position: relative; display: flex; flex-direction: column; padding: 28px 24px 24px; border-radius: 0 0 3px 3px; background: var(--paper); color: var(--paper-ink); }
 .location-details-kicker { margin-bottom: 6px; color: #a22242; font-size: .6875rem; font-weight: 800; letter-spacing: .18em; }
 .visit-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
@@ -207,16 +207,12 @@ p + p { margin-top: 18px; }
 @media (min-width: 900px) {
   .hero-title-row { grid-template-columns: minmax(0, 1.65fr) minmax(250px, .62fr); align-items: end; gap: 56px; }
   .hero-invitation { margin-bottom: .55rem; }
-  .location { grid-template-columns: minmax(0, 1.55fr) minmax(330px, .75fr); grid-template-areas: 'heading heading' 'media details'; }
+  .location { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); grid-template-areas: 'heading heading' 'media details'; }
   .location-heading { grid-area: heading; }
   .location-title-row { grid-template-columns: minmax(0, 1.5fr) minmax(250px, .5fr); align-items: end; }
   .location-address { align-self: end; margin-bottom: 6px; }
-  .location-media { grid-area: media; height: clamp(520px, 48vw, 620px); border-radius: 3px 0 0 3px; }
-  .location-media video { height: 100%; aspect-ratio: auto; }
-  .location-details { grid-area: details; height: clamp(520px, 48vw, 620px); min-height: 0; padding: 34px 30px 28px; border-radius: 0 3px 3px 0; }
-  .visit-facts { grid-template-columns: 1fr; }
-  .visit-facts > div, .visit-facts .venue-fact, .visit-facts .fee-fact { grid-column: 1; padding-block: 18px; border-top: 1px solid #3e17251c; }
-  .visit-facts .venue-fact { border-top: 0; }
+  .location-media { grid-area: media; align-self: start; border-radius: 3px 0 0 3px; }
+  .location-details { grid-area: details; padding: 34px 30px 28px; border-radius: 0 3px 3px 0; }
 }
 @media (max-width: 719px) {
   #invitation .location.section { padding-block: 36px; }

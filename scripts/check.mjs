@@ -28,10 +28,13 @@ for (const filename of await readdir(path.join(root, 'assets/css'))) {
   }
 }
 const schedule = source.sections[3].text.split('\n').filter(Boolean).slice(1);
+// Nexus timing approved by the user; retain the original source snapshot.
+const scheduleTimeOverrides = { '07:00–08:00': '07:30–08:00', '10:00–11:00': '10:00–11:30' };
 for (let index = 0; index < schedule.length; index += 2) {
+  const time = scheduleTimeOverrides[schedule[index]] ?? schedule[index];
   const description = index === 0
     ? 'Зочид хүлээн авах, чөлөөт нетворк, өглөөний цай' : schedule[index + 1];
-  assert.ok(html.includes(`<time>${schedule[index]}</time><span>${description}</span>`), `Schedule mismatch: ${schedule[index]}`);
+  assert.ok(html.includes(`<time>${time}</time><span>${description}</span>`), `Schedule mismatch: ${time}`);
 }
 const memberCards = [...html.matchAll(/<article class="member">(.*?)<\/article>/g)].map((match) => match[1]);
 assert.equal(memberCards.length, 51, 'All 51 reference member cards must be present');

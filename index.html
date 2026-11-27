@@ -7,7 +7,7 @@
   <title>Урилга · BNI NEXUS — WEEKLY MEETING</title>
   <meta name="description" content="BNI NEXUS салбарын WEEKLY MEETING. 2026 оны 12 сарын 1, 07:30. Gumuda restaurant, Gumuda Plaza, 12-р давхар. Бизнесийн шинэ боломжуудтай танилцах өглөө.">
   <meta property="og:title" content="BNI NEXUS · WEEKLY MEETING">
-  <meta property="og:description" content="2026.12.01 · 07:30–10:30 · Gumuda restaurant. Бизнесийн шинэ боломжуудтай танилцах өглөө.">
+  <meta property="og:description" content="2026.12.01 · 07:30–11:30 · Gumuda restaurant. Бизнесийн шинэ боломжуудтай танилцах өглөө.">
   <meta property="og:type" content="website">
   <script>document.documentElement.classList.add('has-js')</script>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
@@ -51,7 +51,7 @@
               </div>
             </div>
             <div class="event-meta">
-              <p><span class="meta-label">ХЭЗЭЭ</span><strong>12 сарын 1 · Мягмар</strong><span class="meta-detail">2026 он · 07:30–10:30</span></p>
+              <p><span class="meta-label">ХЭЗЭЭ</span><strong>12 сарын 1 · Мягмар</strong><span class="meta-detail">2026 он · 07:30–11:30</span></p>
               <p><span class="meta-label">ХААНА</span><strong>Gumuda restaurant</strong><span class="meta-detail">Gumuda Plaza · 12-р давхар</span></p>
             </div>
           </div>
@@ -88,7 +88,7 @@
           <p>2026 оны 12 сарын 1 · Мягмар</p>
         </div>
         <ol class="schedule">
-            <li class="reveal"><time>07:00–08:00</time><span>Зочид хүлээн авах, чөлөөт нетворк, өглөөний цай</span></li>
+            <li class="reveal"><time>07:30–08:00</time><span>Зочид хүлээн авах, чөлөөт нетворк, өглөөний цай</span></li>
             <li class="reveal"><time>08:00–08:05</time><span>BNI манлайлагчдын багийн танилцуулга</span></li>
             <li class="reveal"><time>08:05–08:10</time><span>BNI үнэт зүйлс, танилцуулга</span></li>
             <li class="reveal"><time>08:10–08:15</time><span>Боловсролын цаг</span></li>
@@ -101,13 +101,14 @@
             <li class="reveal"><time>09:40–09:50</time><span>Санхүүч, нарийн бичгийн даргын тайлан</span></li>
             <li class="reveal"><time>09:50–09:55</time><span>Зарлал, санамж</span></li>
             <li class="reveal"><time>09:55–10:00</time><span>Хаалт</span></li>
-            <li class="reveal"><time>10:00–11:00</time><span>Чөлөөт нетворк</span></li>
+            <li class="reveal"><time>10:00–11:30</time><span>Чөлөөт нетворк</span></li>
         </ol>
       </section>
 
       </div>
 
-      <section class="members section" id="members" aria-labelledby="members-title">
+      <!-- Temporarily hidden; remove hidden to restore the members section. -->
+      <section class="members section" id="members" aria-labelledby="members-title" hidden>
         <div class="container members-heading reveal">
           <div>
             <p class="eyebrow">51 БИЗНЕС ЭРХЛЭГЧ</p>
@@ -182,13 +183,13 @@
         </div>
         <div class="location-media">
           <template id="location-video">
-            <video controls playsinline preload="none" poster="assets/images/gumuda-video-poster.jpg" aria-label="Gumuda restaurant-ийн уулзалтын танхимын видео">
+            <video controls muted playsinline width="320" height="568" preload="none" poster="assets/images/gumuda-video-poster.jpg" aria-label="Gumuda restaurant-ийн уулзалтын танхимын видео">
               <source src="assets/videos/bni-nexus-address.mp4" type="video/mp4">
               Таны хөтөч видео тоглуулах боломжгүй байна.
             </video>
           </template>
           <noscript>
-            <video controls playsinline preload="none" poster="assets/images/gumuda-video-poster.jpg" aria-label="Gumuda restaurant-ийн уулзалтын танхимын видео">
+            <video controls playsinline width="320" height="568" preload="none" poster="assets/images/gumuda-video-poster.jpg" aria-label="Gumuda restaurant-ийн уулзалтын танхимын видео">
               <source src="assets/videos/bni-nexus-address.mp4" type="video/mp4">
               Таны хөтөч видео тоглуулах боломжгүй байна.
             </video>
@@ -210,7 +211,7 @@
 
     <footer class="footer container">
       <div class="branch-logo footer-logo"><img src="assets/images/nexus-logo-white-800.png" alt="BNI NEXUS" width="800" height="800" loading="lazy"></div>
-      <div class="footer-actions"><button class="button" id="share-invitation" type="button" hidden>Урилгыг хуваалцах</button><a href="tel:77777224">Лавлах: 77777224</a></div>
+      <div class="footer-actions"><button class="button" id="share-invitation" type="button" hidden>Урилгыг хуваалцах</button></div>
       <p class="share-status" id="share-status" role="status"></p>
       <input class="share-fallback" id="share-fallback" type="url" readonly aria-label="Хуваалцах холбоос" hidden>
       <div class="footer-bottom"><span>BNI NEXUS · WEEKLY MEETING</span><button class="text-link" id="replay-intro" type="button" hidden>Урилгыг дахин нээх</button></div>
