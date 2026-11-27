@@ -18,7 +18,7 @@ test('calendar preserves the exact event time and valid Cyrillic folding', () =>
   assert.ok(unfolded.includes('DTSTART:20261130T233000Z\r\n'));
   assert.ok(unfolded.includes('DTEND:20261201T023000Z\r\n'));
   assert.ok(unfolded.includes(`SUMMARY:${event.title}\r\n`));
-  assert.ok(unfolded.includes('hotel\\, 6-р давхар\\, IBIS HALL'));
+  assert.ok(unfolded.includes('Gumuda restaurant\\, Gumuda Plaza\\, 12-р давхар'));
   assert.ok(result.endsWith('END:VCALENDAR\r\n'));
   for (const line of result.split('\r\n')) assert.ok(Buffer.byteLength(line) <= 75);
 });

@@ -27,21 +27,23 @@ for (const filename of await readdir(path.join(root, 'assets/css'))) {
     await access(path.resolve(root, 'assets/css', reference)); references++;
   }
 }
+const schedule = source.sections[3].text.split('\n').filter(Boolean).slice(1);
+for (let index = 0; index < schedule.length; index += 2) {
+  const description = index === 0
+    ? 'Зочид хүлээн авах, чөлөөт нетворк, өглөөний цай' : schedule[index + 1];
+  assert.ok(html.includes(`<time>${schedule[index]}</time><span>${description}</span>`), `Schedule mismatch: ${schedule[index]}`);
+}
 const memberCards = [...html.matchAll(/<article class="member">(.*?)<\/article>/g)].map((match) => match[1]);
-assert.equal(memberCards.length, 51, 'All 51 members are preserved without duplicate marquee cards');
+assert.equal(memberCards.length, 51, 'All 51 reference member cards must be present');
 source.members.forEach((member, index) => {
   assert.ok(memberCards[index].includes(member.name), `Missing member ${member.name}`);
   assert.ok(memberCards[index].includes(member.business.replaceAll('&', '&amp;')), `Business mismatch: ${member.name}`);
 });
-const schedule = source.sections[3].text.split('\n').filter(Boolean).slice(1);
-for (let index = 0; index < schedule.length; index += 2) {
-  assert.ok(html.includes(`<time>${schedule[index]}</time><span>${schedule[index + 1]}</span>`), `Schedule mismatch: ${schedule[index]}`);
-}
-const order = ['home', 'more', 'stats', 'program', 'members', 'location', 'fee', 'visit'];
+const order = ['home', 'program', 'members', 'location', 'fee'];
 for (let i = 1; i < order.length; i++) assert.ok(ids.indexOf(order[i]) > ids.indexOf(order[i - 1]), 'Section order differs');
+assert.ok(html.includes('assets/images/members/51.jpg'), 'Reference member photos are missing');
 assert.ok(html.includes(`data-start="${event.start}"`), 'Countdown date differs');
-assert.ok(html.includes(event.registrationUrl), 'Registration must use the official service');
-assert.ok(html.includes('65,000'), 'Ticket fee is missing');
+assert.ok(html.includes('55,000'), 'Ticket fee is missing');
 const calendar = await read('assets/mega-visitor-day.ics');
 const normalizeStamp = (text) => text.replace(/^DTSTAMP:.*$/m, 'DTSTAMP:CHECK');
 assert.equal(normalizeStamp(calendar), normalizeStamp(calendarFile()), 'Calendar content differs from event.js');
@@ -50,4 +52,4 @@ for (const directory of ['assets/js', 'scripts']) {
     if (/\.(?:m?js)$/.test(file)) execFileSync(process.execPath, ['--check', path.join(root, directory, file)]);
   }
 }
-console.log(`Passed: ${references} local references, 51 members, 14 agenda items, section order, calendar, JS syntax.`);
+console.log(`Passed: ${references} local references, 14 agenda items, section order, calendar, JS syntax.`);

@@ -4,12 +4,12 @@ PRODID:-//BNI Nexus Invitation//MN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:20261201-bni-nexus-mega-visitor-day
-DTSTAMP:20261127T072925Z
+DTSTAMP:20261127T092402Z
 DTSTART:20261130T233000Z
 DTEND:20261201T023000Z
 SUMMARY:BNI NEXUS салбарын WEEKLY MEETING
-LOCATION:IBIS Ulaanbaatar hotel\, 6-р давхар\, IBIS HALL\, Улаа
- нбаатар хот\, Хан-Уул дүүрэг\, 20-р хороо
+LOCATION:Gumuda restaurant\, Gumuda Plaza\, 12-р давхар\, Хавда
+ р судлалын үндэсний төвийн зүүн талд
 URL:https://bniyarmag.mn/mega-visitor-day
 BEGIN:VALARM
 TRIGGER:-PT12H

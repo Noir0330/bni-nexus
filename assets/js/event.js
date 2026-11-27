@@ -2,9 +2,8 @@ export const event = Object.freeze({
   title: "BNI NEXUS салбарын WEEKLY MEETING",
   start: "2026-12-01T07:30:00+08:00",
   end: "2026-12-01T10:30:00+08:00",
-  location: "IBIS Ulaanbaatar hotel, 6-р давхар, IBIS HALL, Улаанбаатар хот, Хан-Уул дүүрэг, 20-р хороо",
+  location: "Gumuda restaurant, Gumuda Plaza, 12-р давхар, Хавдар судлалын үндэсний төвийн зүүн талд",
   sourceUrl: "https://bniyarmag.mn/mega-visitor-day",
-  registrationUrl: "https://bniyarmag.mn/mega-visitor-day#visit",
 });
 
 export function countdownParts(target, now = Date.now()) {

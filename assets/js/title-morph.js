@@ -1,4 +1,5 @@
 const HOLD = 5.5;
+const MORPH_DURATION = .8;
 const NO_LETTERS = [];
 const clamp = (value) => Math.max(0, Math.min(1, value));
 const ease = (value) => { const t = clamp(value); return t * t * (3 - 2 * t); };
@@ -15,6 +16,7 @@ export function createTitleMorph(title, phrases) {
   let current = original;
   let source = [];
   let destination = [];
+  let sparks = [];
   let age = 0;
   let wait = 3.5;
   let phraseIndex = 0;
@@ -22,9 +24,6 @@ export function createTitleMorph(title, phrases) {
   let active = false;
   let moving = false;
   let target = original;
-  let approach = 1.8;
-  let startY = 0;
-  let dropScale = .4;
 
   // The original rows reserve the layout, including the button's position.
   function measure() {
@@ -61,10 +60,24 @@ export function createTitleMorph(title, phrases) {
       row.style.letterSpacing = layout.spacing * scale + 'px';
       for (const node of row.children) {
         const box = node.getBoundingClientRect();
-        entries.push({ node, row, x: box.left - origin.left + box.width / 2 });
+        entries.push({ node, row, rowIndex,
+          position: clamp((box.left - origin.left + box.width / 2) / origin.width) });
       }
     });
     return entries;
+  }
+
+  function makeSparks() {
+    const top = geometry[0].top + geometry[0].height * .58;
+    return ['0', '1', '+'].map((glyph, index) => {
+      const node = document.createElement('i');
+      node.className = 'intro-morph-spark';
+      node.textContent = glyph;
+      node.style.left = 38 + index * 12 + '%';
+      node.style.top = top + 'px';
+      overlay.append(node);
+      return node;
+    });
   }
 
   function remove(entries) {
@@ -80,11 +93,7 @@ export function createTitleMorph(title, phrases) {
       target = [first, rest.join(' ')];
     }
     destination = makeLetters(target);
-    const firstBox = destination[0].node.getBoundingClientRect();
-    // Start fully above the viewport, independent of the title's mobile position.
-    startY = -firstBox.top - 48;
-    approach = Math.max(1.4, Math.min(3, -startY / 220));
-    dropScale = Math.min(1, 32 / parseFloat(getComputedStyle(destination[0].node).fontSize));
+    sparks = makeSparks();
     overlay.classList.remove('is-settled');
     active = moving = true;
     age = 0;
@@ -93,40 +102,34 @@ export function createTitleMorph(title, phrases) {
   }
 
   function paint() {
-    const impactAge = age - approach;
-    const first = destination[0];
-    const offset = source[0].x - first.x;
-    // A single incoming glyph aims at the existing first letter. Only contact
-    // starts the wave; unrelated background collisions cannot replace the title.
-    if (impactAge < 0) {
-      const progress = clamp(age / approach);
-      first.node.style.opacity = '1';
-      first.node.style.color = 'var(--matrix-red)';
-      first.node.style.webkitTextStroke = '1px #ff8793';
-      first.node.style.transform = `translate(${offset}px,${startY * (1 - progress)}px) scale(${dropScale})`;
-    } else {
-      const settle = ease(impactAge / .42);
-      first.node.style.opacity = '1';
-      first.node.style.color = `color-mix(in srgb, var(--matrix-red) ${(1 - settle) * 100}%, var(--ink))`;
-      first.node.style.webkitTextStroke = settle < 1 ? `${1 - settle}px #ff8793` : '';
-      first.node.style.transform = `translate(${offset * (1 - settle)}px,${Math.sin(settle * Math.PI) * 3}px) scale(${dropScale + (1 - dropScale) * settle})`;
-    }
-    source.forEach(({ node }, index) => {
-      if (index === 0) {
-        const fall = clamp(impactAge / .65);
-        node.style.opacity = String(1 - ease(fall));
-        node.style.transform = `translate(${fall * 12}px,${150 * fall * fall}px) rotate(${fall * 14}deg)`;
+    source.forEach(({ node, rowIndex, position }) => {
+      const progress = ease((age - position * .2) / .14);
+      const fade = progress;
+      const pulse = Math.sin(progress * Math.PI);
+      node.style.opacity = String(1 - fade);
+      node.style.transform = `translateY(${(-1.5 * pulse).toFixed(2)}px) scale(${(1 + .02 * pulse).toFixed(3)})`;
+      if (rowIndex === 0) {
+        node.style.color = `color-mix(in srgb, var(--matrix-red) ${Math.round(pulse * 38)}%, var(--ink))`;
       } else {
-        const progress = ease((impactAge - .12 - (index - 1) * .065) / .16);
-        node.style.opacity = String(1 - progress);
-        node.style.transform = `translateY(${progress * 7}px)`;
+        node.style.color = 'transparent';
+        node.style.webkitTextStroke = `1px color-mix(in srgb, #ff8793 ${Math.round(pulse * 48)}%, #f9d2d8)`;
       }
     });
-    destination.forEach(({ node }, index) => {
-      if (index === 0) return;
-      const progress = ease((impactAge - .28 - (index - 1) * .065) / .22);
+    destination.forEach(({ node, rowIndex, position }) => {
+      const progress = ease((age - .3 - position * .28) / .18);
       node.style.opacity = String(progress);
-      node.style.transform = `translateY(${-4 * (1 - progress)}px)`;
+      node.style.transform = `translateY(${(2 * (1 - progress)).toFixed(2)}px)`;
+      if (rowIndex === 0) {
+        node.style.color = `color-mix(in srgb, var(--matrix-red) ${Math.round((1 - progress) * 36)}%, var(--ink))`;
+      } else {
+        node.style.color = 'transparent';
+        node.style.webkitTextStroke = `1px color-mix(in srgb, #ff8793 ${Math.round((1 - progress) * 45)}%, #f9d2d8)`;
+      }
+    });
+    sparks.forEach((node, index) => {
+      const progress = clamp((age - .28 - index * .06) / .3);
+      node.style.opacity = String(Math.sin(progress * Math.PI) * .32);
+      node.style.transform = `translate(-50%,${(-9 * progress).toFixed(2)}px) scale(${(.8 + .2 * progress).toFixed(2)})`;
     });
   }
 
@@ -136,6 +139,7 @@ export function createTitleMorph(title, phrases) {
     title.classList.remove('is-morphing');
     current = original;
     source = destination = [];
+    sparks = [];
     active = moving = returning = false;
     phraseIndex = 0;
     wait = 3.5;
@@ -154,10 +158,11 @@ export function createTitleMorph(title, phrases) {
       }
       age += dt;
       paint();
-      const duration = approach + .28 + (Math.max(source.length, destination.length) - 1) * .065 + .22;
-      if (age < duration) return;
+      if (age < MORPH_DURATION) return;
       remove(source);
+      for (const spark of sparks) spark.remove();
       source = [];
+      sparks = [];
       current = target;
       moving = false;
       overlay.classList.add('is-settled');

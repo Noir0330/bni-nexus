@@ -51,6 +51,7 @@ function finishOpening() {
   resetOpeningPosition();
   document.getElementById('hero-title').focus({ preventScroll: true });
   revealContent();
+  syncMemberAnimation();
 }
 
 function openInvitation() {
@@ -81,6 +82,7 @@ function showIntro() {
   resetOpeningPosition();
   matrix.start();
   openButton.focus({ preventScroll: true });
+  syncMemberAnimation();
 }
 
 openButton.addEventListener('click', openInvitation);
@@ -95,19 +97,12 @@ intro.addEventListener('keydown', (event) => {
 motionPreference.addEventListener('change', () => {
   if (motionPreference.matches && opening) finishOpening();
 });
-replayButton.hidden = false;
-showIntro();
-
 const countdown = document.getElementById('countdown');
 let countdownTimer;
 function tickCountdown() {
   const parts = countdownParts(event.start);
   for (const key of ['days', 'hours', 'minutes', 'seconds']) {
     countdown.querySelector(`[data-unit="${key}"]`).textContent = String(parts[key]).padStart(2, '0');
-  }
-  if (parts.ended) {
-    document.getElementById('countdown-caption').textContent = Date.now() >= new Date(event.end).getTime()
-      ? 'Арга хэмжээ өндөрлөсөн' : 'Арга хэмжээ эхэлсэн';
   }
 }
 function syncCountdown() {
@@ -119,15 +114,100 @@ function syncCountdown() {
 document.addEventListener('visibilitychange', syncCountdown);
 syncCountdown();
 
-for (const [id, direction] of [['members-prev', -1], ['members-next', 1]]) {
-  document.getElementById(id).addEventListener('click', () => {
-    document.querySelectorAll('.member-track').forEach((track) => {
-      track.scrollBy({ left: direction * track.clientWidth * .7, behavior: motionPreference.matches ? 'instant' : 'smooth' });
-    });
-  });
+const memberTrack = document.getElementById('members-carousel');
+memberTrack.scrollLeft = 0;
+const memberLoop = document.createElement('div');
+memberLoop.className = 'member-loop';
+memberLoop.append(...memberTrack.children);
+memberTrack.replaceChildren(memberLoop);
+memberTrack.classList.add('is-marquee');
+const memberSpeed = 104;
+let memberOffset = 0;
+let memberFrameTime = 0;
+let memberFrame = 0;
+let memberStep = 0;
+let memberIsVisible = false;
+
+function stopMemberAnimation() {
+  cancelAnimationFrame(memberFrame);
+  memberFrame = 0;
+  memberFrameTime = 0;
+  memberLoop.style.willChange = 'auto';
 }
 
-document.getElementById('register-link').href = event.registrationUrl;
+function syncMemberAnimation() {
+  stopMemberAnimation();
+  memberLoop.style.transform = motionPreference.matches ? 'none' : `translate3d(${-memberOffset}px, 0, 0)`;
+  if (!memberIsVisible || !intro.hidden || motionPreference.matches || document.hidden || memberStep <= 0) return;
+  memberLoop.style.willChange = 'transform';
+  memberFrame = requestAnimationFrame(animateMemberLoop);
+}
+
+function measureMemberStep() {
+  // Every card has the same responsive width; only remeasure when the track resizes.
+  memberStep = memberLoop.firstElementChild.getBoundingClientRect().width
+    + parseFloat(getComputedStyle(memberLoop).columnGap);
+  syncMemberAnimation();
+}
+
+function animateMemberLoop(timestamp) {
+  if (memberFrameTime) memberOffset += Math.min(timestamp - memberFrameTime, 64) * memberSpeed / 1000;
+  memberFrameTime = timestamp;
+  while (memberOffset >= memberStep) {
+    memberOffset -= memberStep;
+    memberLoop.append(memberLoop.firstElementChild);
+  }
+  memberLoop.style.transform = `translate3d(${-memberOffset}px, 0, 0)`;
+  memberFrame = requestAnimationFrame(animateMemberLoop);
+}
+
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    memberIsVisible = entry.isIntersecting;
+    syncMemberAnimation();
+  }).observe(memberTrack);
+} else {
+  const updateMemberVisibility = () => {
+    const box = memberTrack.getBoundingClientRect();
+    memberIsVisible = box.bottom > 0 && box.top < innerHeight;
+    syncMemberAnimation();
+  };
+  window.addEventListener('scroll', updateMemberVisibility, { passive: true });
+  window.addEventListener('resize', updateMemberVisibility);
+  updateMemberVisibility();
+}
+if ('ResizeObserver' in window) new ResizeObserver(measureMemberStep).observe(memberTrack);
+else window.addEventListener('resize', measureMemberStep);
+measureMemberStep();
+document.addEventListener('visibilitychange', syncMemberAnimation);
+motionPreference.addEventListener('change', syncMemberAnimation);
+
+function resetMemberOffset() {
+  memberTrack.scrollLeft = 0;
+}
+resetMemberOffset();
+requestAnimationFrame(resetMemberOffset);
+window.addEventListener('pageshow', resetMemberOffset);
+
+// Keep the video box in the layout, but fetch its poster only near the viewport.
+const videoTemplate = document.getElementById('location-video');
+const locationVideo = videoTemplate.content.querySelector('video').cloneNode(true);
+const videoPoster = locationVideo.getAttribute('poster');
+locationVideo.removeAttribute('poster');
+videoTemplate.replaceWith(locationVideo);
+if ('IntersectionObserver' in window) {
+  const videoObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    locationVideo.poster = videoPoster;
+    videoObserver.disconnect();
+  }, { rootMargin: '1200px 0px' });
+  videoObserver.observe(locationVideo);
+} else locationVideo.poster = videoPoster;
+
+replayButton.hidden = false;
+showIntro();
+document.documentElement.classList.add('intro-ready');
+
 const shareButton = document.getElementById('share-invitation');
 const shareStatus = document.getElementById('share-status');
 const shareFallback = document.getElementById('share-fallback');
@@ -135,7 +215,7 @@ shareButton.hidden = false;
 shareButton.addEventListener('click', async () => {
   const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) || location.protocol === 'file:';
   const url = isLocal ? event.sourceUrl : location.origin + location.pathname;
-  const data = { title: event.title, text: '2026.12.01 · 07:30 · IBIS HALL. Таныг урьж байна.', url };
+  const data = { title: event.title, text: '2026.12.01 · 07:30 · Gumuda restaurant. Таныг урьж байна.', url };
   shareStatus.textContent = '';
   shareFallback.hidden = true;
   try {
@@ -160,6 +240,7 @@ window.addEventListener('pagehide', () => {
   if (opening) finishOpening();
   openingEffect.stop();
   matrix.stop();
+  stopMemberAnimation();
   clearInterval(countdownTimer);
 });
 document.addEventListener('visibilitychange', () => {
@@ -169,4 +250,5 @@ window.addEventListener('pageshow', (event) => {
   if (!event.persisted) return;
   if (!intro.hidden) matrix.start();
   syncCountdown();
+  syncMemberAnimation();
 });
