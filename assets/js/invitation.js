@@ -1,6 +1,7 @@
 import { event, countdownParts } from './event.js';
 import { createMatrix } from './matrix.js';
 import { createIntroOpening, OPENING_DURATION } from './intro-opening.js';
+import { createBackgroundMusic } from './background-music.js';
 
 const intro = document.getElementById('intro');
 const content = document.getElementById('invitation');
@@ -9,6 +10,11 @@ const replayButton = document.getElementById('replay-intro');
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const matrix = createMatrix(intro, motionPreference);
 const openingEffect = createIntroOpening(intro);
+const backgroundMusic = createBackgroundMusic(
+  document.getElementById('background-music'),
+  document.getElementById('music-toggle'),
+  document.getElementById('music-status'),
+);
 let opening = false;
 let openTimeout;
 let revealObserver;
@@ -57,6 +63,7 @@ function finishOpening() {
 
 function openInvitation() {
   if (opening || intro.hidden) return;
+  backgroundMusic.start();
   resetOpeningPosition();
   opening = true;
   openButton.disabled = true;
@@ -71,6 +78,7 @@ function openInvitation() {
 }
 
 function showIntro() {
+  backgroundMusic.suspend();
   clearTimeout(openTimeout);
   openingEffect.stop();
   content.classList.remove('is-entering');

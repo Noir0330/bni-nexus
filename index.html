@@ -196,7 +196,7 @@
           </noscript>
         </div>
         <div class="location-details">
-          <p class="location-details-kicker">ЗОЧНЫ МЭДЭЭЛЭЛ</p>
+          <p class="location-details-kicker">ТӨЛБӨР ТӨЛӨХ</p>
           <dl class="visit-facts">
             <div class="venue-fact"><dt>Танхим</dt><dd>12-р давхар · Gumuda restaurant</dd></div>
             <div class="fee-fact" id="fee"><dt>Оролцооны төлбөр</dt><dd><strong>55,000₮</strong><span> / зочин</span><small>Өглөөний цай, кофе багтсан</small></dd></div>
@@ -216,6 +216,16 @@
       <input class="share-fallback" id="share-fallback" type="url" readonly aria-label="Хуваалцах холбоос" hidden>
       <div class="footer-bottom"><span>BNI NEXUS · WEEKLY MEETING</span><button class="text-link" id="replay-intro" type="button" hidden>Урилгыг дахин нээх</button></div>
     </footer>
+    <audio id="background-music" src="assets/audio/background-music.mp3" loop preload="none"></audio>
+    <button class="music-toggle" id="music-toggle" type="button" aria-label="Арын хөгжим" aria-pressed="false" title="Хөгжим асаах" hidden>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path class="music-speaker" d="M11 5 6 9H3v6h3l5 4Z" />
+        <g class="music-waves"><path d="M15 8a6 6 0 0 1 0 8" /><path d="M18 5a10 10 0 0 1 0 14" /></g>
+        <path class="music-muted" d="m16 9 6 6m0-6-6 6" />
+      </svg>
+    </button>
+    <p class="sr-only" id="music-status" role="status"></p>
+    <noscript><p class="container"><a href="assets/audio/background-music.mp3">Хөгжим сонсох</a></p></noscript>
   </div>
 </body>
 </html>

@@ -10,7 +10,7 @@ const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png',
   '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.mp4': 'video/mp4',
-  '.ics': 'text/calendar; charset=utf-8',
+  '.ics': 'text/calendar; charset=utf-8', '.mp3': 'audio/mpeg',
 };
 
 const server = createServer(async (request, response) => {
