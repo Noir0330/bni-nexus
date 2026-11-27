@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100608">
+  <title>Урилга · BNI NEXUS — WEEKLY MEETING</title>
+  <meta name="description" content="BNI NEXUS салбарын WEEKLY MEETING. 2026 оны 12 сарын 1, 07:30. IBIS Ulaanbaatar hotel, IBIS HALL. Бизнесийн шинэ боломжуудтай танилцах өглөө.">
+  <meta property="og:title" content="BNI NEXUS · WEEKLY MEETING">
+  <meta property="og:description" content="2026.12.01 · 07:30–10:30 · IBIS HALL. Бизнесийн шинэ боломжуудтай танилцах өглөө.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://bniyarmag.mn/_/m/yarmag-mega/cover.jpg">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/invitation.css">
+  <link rel="stylesheet" href="assets/css/intro.css">
+  <script type="module" src="assets/js/invitation.js"></script>
+</head>
+<body>
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" hidden>
+    <div class="intro-backdrop" aria-hidden="true"><canvas id="matrix-rain"></canvas></div>
+    <div class="intro-frame" aria-hidden="true"></div>
+    <div class="intro-content">
+      <div class="branch-logo intro-logo"><img src="assets/images/nexus-logo-white.png" alt="BNI NEXUS" width="4000" height="4000" fetchpriority="high"></div>
+      <p class="eyebrow intro-eyebrow"><span class="intro-invitation-text">ТАНЫГ УРЬЖ БАЙНА</span></p>
+      <h2 id="intro-title" class="event-title intro-title" aria-label="WEEKLY MEETING"><span>WEEKLY</span><span class="intro-subtitle">MEETING</span></h2>
+      <div class="intro-divider" aria-hidden="true"></div>
+      <p class="intro-date"><time datetime="2026-12-01">2026.12.01</time><time datetime="07:30">07:30</time><span>IBIS HALL</span></p>
+      <button class="button button-primary intro-open" id="open-invitation" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+        <span class="intro-open-label">Урилга нээх</span>
+      </button>
+    </div>
+    <canvas class="intro-front" aria-hidden="true"></canvas>
+  </div>
+
+  <div id="invitation">
+    <a class="skip-link" href="#more">Үндсэн агуулга руу очих</a>
+    <header class="site-header container">
+      <a href="#home" class="brand" aria-label="BNI NEXUS нүүр"><span class="branch-logo"><img src="assets/images/nexus-logo-white.png" alt="BNI NEXUS" width="4000" height="4000"></span></a>
+      <nav aria-label="Үндсэн цэс"><a href="#program">Хөтөлбөр</a><a href="#location">Байршил</a><a href="#visit" class="nav-cta">Бүртгүүлэх</a></nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <div class="hero-heading">
+          <p class="eyebrow hero-kicker"><span>BNI NEXUS</span><span>АЛБАН ХУРАЛ №11</span></p>
+          <h1 class="event-title" id="hero-title" tabindex="-1"><span>WEEKLY</span><span>MEETING</span></h1>
+          <p class="hero-subtitle">Бизнесийн шинэ боломжуудтай<br>танилцах өглөө</p>
+          </div>
+          <figure class="hero-art">
+            <img src="assets/images/photo-3.jpg" alt="Бизнес эрхлэгчдийн өглөөний уулзалтын жишиг зураг" width="1536" height="1024" fetchpriority="high">
+          </figure>
+          <div class="event-meta">
+            <p><span class="meta-label">ХЭЗЭЭ</span><strong>12 сарын 1 · Мягмар</strong><span class="meta-detail">2026 он · 07:30–10:30</span></p>
+            <p><span class="meta-label">ХААНА</span><strong>IBIS HALL · 6-р давхар</strong><span class="meta-detail">IBIS Ulaanbaatar hotel</span></p>
+          </div>
+          <div class="hero-actions"><a class="button button-primary" href="#visit">Бүртгүүлэх</a><a class="text-link" href="#more">Дэлгэрэнгүй үзэх</a></div>
+          <div class="hero-bottom">
+            <p class="countdown-caption" id="countdown-caption">Шинэ боломж хүртэл</p>
+            <div class="countdown" id="countdown" role="timer" aria-label="Арга хэмжээ эхлэх хүртэл" data-start="2026-12-01T07:30:00+08:00">
+              <div><strong data-unit="days">00</strong><span>ӨДӨР</span></div>
+              <div><strong data-unit="hours">00</strong><span>ЦАГ</span></div>
+              <div><strong data-unit="minutes">00</strong><span>МИНУТ</span></div>
+              <div><strong data-unit="seconds">00</strong><span>СЕКУНД</span></div>
+            </div>
+            <a href="assets/mega-visitor-day.ics" class="calendar-link" download>Календарьт нэмэх</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="letter section" id="more" aria-labelledby="letter-title">
+        <div class="container letter-layout reveal">
+        <div class="letter-heading"><h2 id="letter-title">Таныг урьж байна</h2></div>
+        <div class="letter-copy">
+          <p>Бизнесээ өргөжүүлэх, шинэ харилцаа холбоо тогтоох, хамтын ажиллагааны шинэ боломж нээхийг хүсэж буй бизнес эрхлэгч таныг BNI NEXUS салбарын WEEKLY MEETING албан хуралд урьж байна.</p>
+          <p>Энэ өдөр бол <strong>бизнесийн шинэ боломжуудтай танилцах өглөө.</strong></p>
+          <p>2026 оны 12-р сарын 1, Мягмар гарагийн өглөө 07:30–10:30-д IBIS Ulaanbaatar зочид буудлын 6-р давхарт, IBIS HALL-д уулзацгаая.</p>
+          <p class="signature">Хүндэтгэсэн:<br><strong>BNI NEXUS салбарын хамт олон</strong></p>
+        </div>
+        </div>
+      </section>
+
+      <section class="stats section container reveal" id="stats" aria-labelledby="stats-title">
+        <div class="section-heading"><h2 id="stats-title">Салбарын үзүүлэлт</h2></div>
+        <dl class="stats-grid">
+          <div><dt>Гишүүн бизнес</dt><dd>51</dd></div>
+          <div><dt>Реферал</dt><dd>558</dd></div>
+          <div><dt>Гишүүд хоорондын бизнес</dt><dd>3.3<span> тэрбум₮</span></dd></div>
+          <div><dt>Хүлээн авсан зочин</dt><dd>161</dd></div>
+        </dl>
+      </section>
+
+      <figure class="photo-band photo-band--hall reveal"><img src="assets/images/photo-1.jpg" alt="Яармаг салбарын жишиг уулзалтын зураг" width="1536" height="1024" loading="lazy"></figure>
+
+      <div class="program-shell">
+      <section class="program section container" id="program" aria-labelledby="program-title">
+        <div class="program-intro reveal"><h2 id="program-title">Хөтөлбөр</h2><p>2026 оны 12 сарын 1 · Мягмар</p><a class="text-link" href="assets/mega-visitor-day.ics" download>Календарьт хадгалах</a></div>
+        <ol class="schedule">
+            <li class="reveal"><time>07:00–08:00</time><span>Бүртгэл, чөлөөт нетворк, өглөөний цай</span></li>
+            <li class="reveal"><time>08:00–08:05</time><span>BNI манлайлагчдын багийн танилцуулга</span></li>
+            <li class="reveal"><time>08:05–08:10</time><span>BNI үнэт зүйлс, танилцуулга</span></li>
+            <li class="reveal"><time>08:10–08:15</time><span>Боловсролын цаг</span></li>
+            <li class="reveal"><time>08:15–08:25</time><span>Гишүүдийн алдаршуулалт</span></li>
+            <li class="reveal"><time>08:25–08:45</time><span>Гишүүдийн бизнес танилцуулга</span></li>
+            <li class="reveal"><time>08:45–08:50</time><span>Зочдын танилцуулга</span></li>
+            <li class="reveal"><time>08:50–09:00</time><span>Дэд ерөнхийлөгчийн тайлан</span></li>
+            <li class="reveal"><time>09:00–09:20</time><span>Тусгай илтгэл</span></li>
+            <li class="reveal"><time>09:20–09:40</time><span>Реферал ба талархал</span></li>
+            <li class="reveal"><time>09:40–09:50</time><span>Санхүүч, нарийн бичгийн даргын тайлан</span></li>
+            <li class="reveal"><time>09:50–09:55</time><span>Зарлал, санамж</span></li>
+            <li class="reveal"><time>09:55–10:00</time><span>Хаалт</span></li>
+            <li class="reveal"><time>10:00–11:00</time><span>Чөлөөт нетворк</span></li>
+        </ol>
+      </section>
+
+      </div>
+
+      <section class="members section" id="members" aria-labelledby="members-title">
+        <div class="container section-heading members-heading reveal"><div><h2 id="members-title">Салбарын гишүүд</h2></div><div class="member-controls"><button type="button" class="button button-small" id="members-prev" aria-label="Гишүүдийн өмнөх зургууд" aria-controls="members-row-1 members-row-2">Өмнөх</button><button type="button" class="button button-small" id="members-next" aria-label="Гишүүдийн дараах зургууд" aria-controls="members-row-1 members-row-2">Дараах</button></div></div>
+        <div class="member-track reveal" id="members-row-1" tabindex="0" role="region" aria-label="Гишүүд 1–26">
+            <article class="member"><img src="assets/images/members/01.jpg" alt="Б.Гончигдорж" width="264" height="316" loading="lazy"><div><h3>Б.Гончигдорж</h3><p>Цэцгийн худалдаа үйлчилгээ</p></div></article>
+            <article class="member"><img src="assets/images/members/02.jpg" alt="Ш.Хэрлэнтунгалаг" width="264" height="316" loading="lazy"><div><h3>Ш.Хэрлэнтунгалаг</h3><p>Business Consultant management</p></div></article>
+            <article class="member"><img src="assets/images/members/03.jpg" alt="Б.Эрдэнэбаяр" width="264" height="316" loading="lazy"><div><h3>Б.Эрдэнэбаяр</h3><p>Real state</p></div></article>
+            <article class="member"><img src="assets/images/members/04.jpg" alt="Н.Анхмаа" width="264" height="316" loading="lazy"><div><h3>Н.Анхмаа</h3><p>Modern Furniture &amp; Interior Solutions</p></div></article>
+            <article class="member"><img src="assets/images/members/05.jpg" alt="Э.Сод-Эрдэнэ" width="264" height="316" loading="lazy"><div><h3>Э.Сод-Эрдэнэ</h3><p>Ази ресторан</p></div></article>
+            <article class="member"><img src="assets/images/members/06.jpg" alt="Д.Тулга" width="264" height="316" loading="lazy"><div><h3>Д.Тулга</h3><p>Dental clinic</p></div></article>
+            <article class="member"><img src="assets/images/members/07.jpg" alt="Б.Дашдондов" width="264" height="316" loading="lazy"><div><h3>Б.Дашдондов</h3><p>Functional fitness-crossfit</p></div></article>
+            <article class="member"><img src="assets/images/members/08.jpg" alt="С.Энхжаргал" width="264" height="316" loading="lazy"><div><h3>С.Энхжаргал</h3><p>Хүүхдийн хэрэгцээт бараа</p></div></article>
+            <article class="member"><img src="assets/images/members/09.jpg" alt="С.Ичинхорлоо" width="264" height="316" loading="lazy"><div><h3>С.Ичинхорлоо</h3><p>Хууль зүйн фирм</p></div></article>
+            <article class="member"><img src="assets/images/members/10.jpg" alt="Г.Бумаасүрэн" width="264" height="316" loading="lazy"><div><h3>Г.Бумаасүрэн</h3><p>Тавилга үйлдвэрлэл</p></div></article>
+            <article class="member"><img src="assets/images/members/11.jpg" alt="П.Мөнхзул" width="264" height="316" loading="lazy"><div><h3>П.Мөнхзул</h3><p>Сэтгэл зүйн зөвлөх үйлчилгээ</p></div></article>
+            <article class="member"><img src="assets/images/members/12.jpg" alt="Р.Мягмарцэрэн" width="264" height="316" loading="lazy"><div><h3>Р.Мягмарцэрэн</h3><p>Гоо сайхны бүтээгдэхүүн</p></div></article>
+            <article class="member"><img src="assets/images/members/13.jpg" alt="С.Мягмар" width="264" height="316" loading="lazy"><div><h3>С.Мягмар</h3><p>Барилга угсралт</p></div></article>
+            <article class="member"><img src="assets/images/members/14.jpg" alt="Б.Сувдаа" width="264" height="316" loading="lazy"><div><h3>Б.Сувдаа</h3><p>Санхүүгийн ментор</p></div></article>
+            <article class="member"><img src="assets/images/members/15.jpg" alt="Б.Норов" width="264" height="316" loading="lazy"><div><h3>Б.Норов</h3><p>Soft Skills Training</p></div></article>
+            <article class="member"><img src="assets/images/members/16.jpg" alt="С.Солонго" width="264" height="316" loading="lazy"><div><h3>С.Солонго</h3><p>Яармагийн төслийн борлуулалтын зөвлөх</p></div></article>
+            <article class="member"><img src="assets/images/members/17.jpg" alt="Г.Батжаргал" width="264" height="316" loading="lazy"><div><h3>Г.Батжаргал</h3><p>Барилгын гадна фасад</p></div></article>
+            <article class="member"><img src="assets/images/members/18.jpg" alt="Н.Номингэрэл" width="264" height="316" loading="lazy"><div><h3>Н.Номингэрэл</h3><p>Шивээс артист, гоо сайхны салон</p></div></article>
+            <article class="member"><img src="assets/images/members/19.jpg" alt="Б.Ариунсанаа" width="264" height="316" loading="lazy"><div><h3>Б.Ариунсанаа</h3><p>Хувцас загварын урлан, үйлдвэрлэл худалдаа</p></div></article>
+            <article class="member"><img src="assets/images/members/20.jpg" alt="Р.Одончимэг" width="264" height="316" loading="lazy"><div><h3>Р.Одончимэг</h3><p>Мэсгүй гоо сайханы олон улсын бүтээгдэхүүн худалдаа</p></div></article>
+            <article class="member"><img src="assets/images/members/21.jpg" alt="Г.Содбилэг" width="264" height="316" loading="lazy"><div><h3>Г.Содбилэг</h3><p>Болор эдлэлийн дэлгүүр</p></div></article>
+            <article class="member"><img src="assets/images/members/22.jpg" alt="Л.Номин" width="264" height="316" loading="lazy"><div><h3>Л.Номин</h3><p>Үс арчилгааны салон</p></div></article>
+            <article class="member"><img src="assets/images/members/23.jpg" alt="О.Номин" width="264" height="316" loading="lazy"><div><h3>О.Номин</h3><p>Интерьер тавилгын материалын худалдаа</p></div></article>
+            <article class="member"><img src="assets/images/members/24.jpg" alt="Б.Ариунтуяа" width="264" height="316" loading="lazy"><div><h3>Б.Ариунтуяа</h3><p>Татварын мэргэшсэн зөвлөх үйлчилгээ</p></div></article>
+            <article class="member"><img src="assets/images/members/25.jpg" alt="Б.Баярцэцэг" width="264" height="316" loading="lazy"><div><h3>Б.Баярцэцэг</h3><p>Оффис бичиг хэрэгсэл, ахуйн бөөний бараа</p></div></article>
+            <article class="member"><img src="assets/images/members/26.jpg" alt="Т.Цолмон" width="264" height="316" loading="lazy"><div><h3>Т.Цолмон</h3><p>Lounge</p></div></article>
+        </div>
+        <div class="member-track reveal" id="members-row-2" tabindex="0" role="region" aria-label="Гишүүд 27–51">
+            <article class="member"><img src="assets/images/members/27.jpg" alt="О.Цэвэлмаа" width="264" height="316" loading="lazy"><div><h3>О.Цэвэлмаа</h3><p>Гэр ахуйн бүх төрлийн хэрэгцээт бараа</p></div></article>
+            <article class="member"><img src="assets/images/members/28.jpg" alt="Б.Жавхлантөгс" width="264" height="316" loading="lazy"><div><h3>Б.Жавхлантөгс</h3><p>Хүнсний худалдаа, үйлчилгээ</p></div></article>
+            <article class="member"><img src="assets/images/members/29.jpg" alt="Б.Гончигдорж" width="264" height="316" loading="lazy"><div><h3>Б.Гончигдорж</h3><p>Банк бус санхүүгийн байгууллага</p></div></article>
+            <article class="member"><img src="assets/images/members/30.jpg" alt="Э.Энхтуяа" width="264" height="316" loading="lazy"><div><h3>Э.Энхтуяа</h3><p>PeaceLove дотуур хувцас</p></div></article>
+            <article class="member"><img src="assets/images/members/31.jpg" alt="Ш.Энхбат" width="264" height="316" loading="lazy"><div><h3>Ш.Энхбат</h3><p>Барилгын дулаалга, хөөсөн шүршлэг</p></div></article>
+            <article class="member"><img src="assets/images/members/32.jpg" alt="Б.Доржпүрэв" width="264" height="316" loading="lazy"><div><h3>Б.Доржпүрэв</h3><p>D'Care Aesthetic beauty center</p></div></article>
+            <article class="member"><img src="assets/images/members/33.jpg" alt="С.Эрдэнэсувд" width="264" height="316" loading="lazy"><div><h3>С.Эрдэнэсувд</h3><p>Виз зуучлал, зөвлөгөө, сургалт зуучлал</p></div></article>
+            <article class="member"><img src="assets/images/members/34.jpg" alt="Б.Баттуул" width="264" height="316" loading="lazy"><div><h3>Б.Баттуул</h3><p>Эх хүүхдийн хамтдаа чөлөөт цагийг өнгөрүүлэх арчилгааны төв</p></div></article>
+            <article class="member"><img src="assets/images/members/35.jpg" alt="Ч.Ууганбаяр" width="264" height="316" loading="lazy"><div><h3>Ч.Ууганбаяр</h3><p>Аялал жуулчлал амралтын газар</p></div></article>
+            <article class="member"><img src="assets/images/members/36.jpg" alt="А.Дүүрэнжаргал" width="264" height="316" loading="lazy"><div><h3>А.Дүүрэнжаргал</h3><p>Дотор, уламжлалтын эмнэлэг</p></div></article>
+            <article class="member"><img src="assets/images/members/37.jpg" alt="Ч.Мөнх-Алтай" width="264" height="316" loading="lazy"><div><h3>Ч.Мөнх-Алтай</h3><p>Хиймэл оюун ухаан, програм хангамж</p></div></article>
+            <article class="member"><img src="assets/images/members/38.jpg" alt="М.Азбилэг" width="264" height="316" loading="lazy"><div><h3>М.Азбилэг</h3><p>Cafe Pascucci Mongolia</p></div></article>
+            <article class="member"><img src="assets/images/members/39.jpg" alt="Ж.Хишигт" width="264" height="316" loading="lazy"><div><h3>Ж.Хишигт</h3><p>Кофе, цай, импорт худалдаа</p></div></article>
+            <article class="member"><img src="assets/images/members/40.jpg" alt="Д.Нарангэрэл" width="264" height="316" loading="lazy"><div><h3>Д.Нарангэрэл</h3><p>Tous Les Jours United салбар</p></div></article>
+            <article class="member"><img src="assets/images/members/41.jpg" alt="А.Самдансүрэн" width="264" height="316" loading="lazy"><div><h3>А.Самдансүрэн</h3><p>Байгалийн чулуун гоёл</p></div></article>
+            <article class="member"><img src="assets/images/members/42.jpg" alt="Ц.Энхэрмаа" width="264" height="316" loading="lazy"><div><h3>Ц.Энхэрмаа</h3><p>Захирлын өрөөний оффисс тавилга</p></div></article>
+            <article class="member"><img src="assets/images/members/43.jpg" alt="Ц.Энх-Отгон" width="264" height="316" loading="lazy"><div><h3>Ц.Энх-Отгон</h3><p>Тамга тэмдгийн үйлдвэр</p></div></article>
+            <article class="member"><img src="assets/images/members/44.jpg" alt="Ш.Мижидлхам" width="264" height="316" loading="lazy"><div><h3>Ш.Мижидлхам</h3><p>Хүнсний нэмэлт бүтээгдэхүүн</p></div></article>
+            <article class="member"><img src="assets/images/members/45.jpg" alt="Б.Пүрэвдулам" width="264" height="316" loading="lazy"><div><h3>Б.Пүрэвдулам</h3><p>Эмнэлгийн тоног төхөөрөмж худалдаа</p></div></article>
+            <article class="member"><img src="assets/images/members/46.jpg" alt="А.Ууганболор" width="264" height="316" loading="lazy"><div><h3>А.Ууганболор</h3><p>Органик цэвэрлэгээний материал</p></div></article>
+            <article class="member"><img src="assets/images/members/47.jpg" alt="Э.Мөнхдэлгэр" width="264" height="316" loading="lazy"><div><h3>Э.Мөнхдэлгэр</h3><p>ҮХХЗуучлал</p></div></article>
+            <article class="member"><img src="assets/images/members/48.jpg" alt="Э.Энхсаран" width="264" height="316" loading="lazy"><div><h3>Э.Энхсаран</h3><p>Хүнс үйлдвэрлэл</p></div></article>
+            <article class="member"><img src="assets/images/members/49.jpg" alt="Д.Оюун-Эрдэнэ" width="264" height="316" loading="lazy"><div><h3>Д.Оюун-Эрдэнэ</h3><p>Алт мөнгө үнэт эдлэл</p></div></article>
+            <article class="member"><img src="assets/images/members/50.jpg" alt="Г.Ариунбайгал" width="264" height="316" loading="lazy"><div><h3>Г.Ариунбайгал</h3><p>Аялал жуулчлал</p></div></article>
+            <article class="member"><img src="assets/images/members/51.jpg" alt="Б.Долгормаа" width="264" height="316" loading="lazy"><div><h3>Б.Долгормаа</h3><p>Тоон зурхай</p></div></article>
+        </div>
+      </section>
+
+      <figure class="photo-band photo-band--wide reveal"><img src="assets/images/photo-2.jpg" alt="Бизнесийн харилцаа, хамтын ажиллагаа" width="1536" height="1024" loading="lazy"></figure>
+
+      <section class="location section container reveal" id="location" aria-labelledby="location-title">
+        <div class="location-heading">
+          <p class="eyebrow">УУЛЗАЛТЫН МЭДЭЭЛЭЛ</p>
+          <h2 id="location-title">IBIS <em>HALL.</em></h2>
+          <p class="venue-name">IBIS Ulaanbaatar hotel</p>
+          <p>Улаанбаатар хот, Хан-Уул дүүрэг, 20-р хороо</p>
+          <p class="muted">Мишээл экспогийн хажууд</p>
+        </div>
+        <div class="location-details">
+          <dl class="visit-facts">
+            <div><dt>Танхим</dt><dd>6-р давхар · IBIS HALL</dd></div>
+            <div id="fee"><dt>Уулзалтын такс</dt><dd><strong>65,000₮</strong><span> / зочин</span></dd></div>
+          </dl>
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=47.895184,106.883742" target="_blank" rel="noopener noreferrer">Газрын зураг нээх</a>
+        </div>
+      </section>
+
+      <section class="registration section container reveal" id="visit" aria-labelledby="registration-title">
+        <h2 id="registration-title">Бүртгэл</h2>
+        <div class="registration-details"><span>2026.12.01</span><span>07:30 – 10:30</span><span>IBIS HALL</span></div>
+        <a class="button button-primary" id="register-link" href="https://bniyarmag.mn/mega-visitor-day#visit" target="_blank" rel="noopener noreferrer">Жишиг бүртгэл үзэх</a>
+        <p class="registration-note">Яармаг салбарын жишиг бүртгэлийн хуудас нээгдэнэ. Nexus салбарын мэдээллийг дараа шинэчилнэ.<br>Бүртгүүлсний дараа 65,000₮ таксаа QPay / банкны аппаар төлснөөр суудал тань баталгаажна.</p>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <div class="branch-logo footer-logo"><img src="assets/images/nexus-logo-white.png" alt="BNI NEXUS" width="4000" height="4000" loading="lazy"></div>
+      <div class="footer-actions"><button class="button" id="share-invitation" type="button" hidden>Урилгыг хуваалцах</button><a href="tel:77777224">Лавлах: 77777224</a></div>
+      <p class="share-status" id="share-status" role="status"></p>
+      <input class="share-fallback" id="share-fallback" type="url" readonly aria-label="Хуваалцах холбоос" hidden>
+      <div class="footer-bottom"><span>BNI NEXUS · WEEKLY MEETING</span><button class="text-link" id="replay-intro" type="button" hidden>Урилгыг дахин нээх</button></div>
+    </footer>
+  </div>
+</body>
+</html>

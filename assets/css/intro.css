@@ -1,0 +1,86 @@
+.intro {
+  position: fixed; inset: 0; z-index: 50; isolation: isolate;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; min-height: 100svh;
+  --matrix-red: #f51b28;
+  --matrix-bright: #fff0e9;
+  --matrix-bg: #050001;
+  --matrix-haze: #200004;
+}
+.intro-backdrop { position: absolute; inset: 0; overflow: hidden; background: var(--matrix-bg); z-index: -1; }
+.intro-backdrop canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.intro-backdrop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #10020525, transparent 20%, transparent 80%, #10020565); pointer-events: none; }
+.intro-frame { position: absolute; inset: 22px; border: 1px solid #ef52662b; pointer-events: none; }
+.intro-frame::before, .intro-frame::after { content: ''; position: absolute; width: 28px; height: 28px; border-color: var(--accent); border-style: solid; }
+.intro-frame::before { left: -1px; top: -1px; border-width: 1px 0 0 1px; }
+.intro-frame::after { right: -1px; bottom: -1px; border-width: 0 1px 1px 0; }
+.intro-content { width: min(100% - 48px, 520px); text-align: center; padding: 32px 0; position: relative; }
+.intro-front { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; transition: opacity .22s; }
+.intro-opening-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+.intro-letter { display: inline-block; font-style: normal; transform-origin: 50% 70%; }
+.intro-logo { width: 140px; margin: 0 auto 24px; }
+.intro-eyebrow { margin-bottom: 26px; font-size: 12px; letter-spacing: .24em; color: #eed5a7; }
+.intro-invitation-text { display: inline-block; }
+.intro-title { position: relative; font-size: clamp(64px, 8vw, 100px); letter-spacing: -.055em; text-shadow: 0 1px 2px #100205; margin-bottom: 0; }
+.intro-title > span:first-child { color: var(--ink); }
+.intro-title > span.intro-subtitle { font-size: .57em; color: transparent; -webkit-text-stroke: 1px #f9d2d8; letter-spacing: -.055em; margin-top: 14px; }
+.intro-subtitle { position: relative; }
+.intro-title > span.intro-morph { position: absolute; inset: 0; margin: 0; font-size: inherit; letter-spacing: inherit; line-height: inherit; color: var(--ink); opacity: 0; pointer-events: none; }
+.intro-morph-line { display: block; position: absolute; left: 0; width: 100%; font-weight: inherit; white-space: nowrap; }
+.intro-morph-line[data-row="1"] { color: transparent; -webkit-text-stroke: 1px #f9d2d8; }
+.intro-morph-letter { display: inline-block; font-style: normal; transform-origin: 50% 0; }
+.intro-title.is-morphing > span:not(.intro-morph) { opacity: 0; }
+.intro-title.is-morphing > .intro-morph { opacity: 1; }
+@keyframes intro-letter-wave {
+  0%, 18%, 100% { translate: 0 0; }
+  8% { translate: 0 -1.5px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro:not(.is-opening) .intro-title:not(.is-morphing) .intro-letter,
+  .intro:not(.is-opening) .intro-morph.is-settled .intro-morph-letter {
+    animation: intro-letter-wave 6.8s ease-in-out var(--letter-delay, 0s) infinite;
+  }
+}
+.intro-divider { height: 24px; width: 1px; background: linear-gradient(transparent, var(--accent)); margin: 22px auto 18px; }
+.intro-date { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; font-size: 16px; font-weight: 600; letter-spacing: .025em; color: #fff1e8; }
+.intro-date > * { white-space: nowrap; }
+.intro-date > * + *::before { content: '·'; margin-right: 12px; color: #ef8797; }
+.intro-open { position: relative; isolation: isolate; overflow: hidden; margin-top: 26px; width: min(100%, 290px); min-height: 60px; border-radius: 12px; border: 1px solid #f1647d; background: linear-gradient(135deg, #c92143, #94152f); box-shadow: inset 0 1px 0 #ffffff20, 0 8px 22px #00000024; font-size: 17px; transition: background .2s, border-color .2s; }
+.intro-open:hover { background: linear-gradient(135deg, #d82b4e, #a71b38); border-color: #ff99aa; }
+.intro-open:focus-visible { outline: 2px solid #ffc6d0; outline-offset: 3px; }
+.intro-open svg, .intro-open-label { position: relative; z-index: 1; }
+.intro-button-ripple { position: absolute; width: 110px; height: 110px; border: 1px solid #ffd5df; border-radius: 50%; background: #fff1f608; opacity: 0; pointer-events: none; }
+.intro-content, .intro-frame { transition: opacity .22s; }
+.intro.is-opening .intro-content { pointer-events: none; }
+.intro.is-opening .intro-title { opacity: 0; transition: opacity 180ms ease 230ms; }
+.intro.is-opening .intro-logo, .intro.is-opening .intro-eyebrow { opacity: 0; translate: 0 -12px; transition: opacity 220ms ease 290ms, translate 300ms ease 290ms; }
+.intro.is-opening .intro-date, .intro.is-opening .intro-divider { opacity: 0; transition: opacity 180ms ease 100ms; }
+.intro.is-opening .intro-open { opacity: 0; scale: .96; transition: opacity 180ms ease 110ms, scale 220ms ease; }
+.intro.is-opening .intro-frame { opacity: 0; }
+.intro.is-opening .intro-backdrop, .intro.is-opening .intro-front {
+  -webkit-mask-image: radial-gradient(circle at var(--reveal-x) var(--reveal-y), transparent max(0px, calc(var(--reveal-radius) - 32px)), #000 var(--reveal-radius));
+  mask-image: radial-gradient(circle at var(--reveal-x) var(--reveal-y), transparent max(0px, calc(var(--reveal-radius) - 32px)), #000 var(--reveal-radius));
+}
+@supports not (mask-image: radial-gradient(circle, transparent, #000)) {
+  .intro.is-opening .intro-backdrop, .intro.is-opening .intro-front { opacity: 0; transition: opacity 850ms ease 180ms; }
+}
+@media (max-width: 640px) {
+  .intro-frame { inset: 12px; }
+  .intro-title { font-size: clamp(58px, 16vw, 76px); }
+  .intro-title > span.intro-subtitle { font-size: .55em; }
+  .intro-logo { width: 116px; margin-bottom: 22px; }
+  .intro-eyebrow { font-size: 11px; letter-spacing: .2em; }
+  .intro-divider { height: 24px; margin-top: 22px; }
+  .intro-date { font-size: 14px; gap: 9px; }
+  .intro-date > * + *::before { margin-right: 9px; }
+  .intro-open { margin-top: 24px; }
+}
+@media (max-height: 600px) and (min-width: 641px) {
+  .intro-content { padding: 0; }
+  .intro-logo { width: 52px; margin-bottom: 12px; }
+  .intro-title { font-size: 56px; }
+  .intro-eyebrow { display: none; }
+  .intro-divider { display: none; }
+  .intro-date { margin-top: 18px; }
+  .intro-open { margin-top: 16px; min-height: 44px; padding-block: 10px; }
+}
