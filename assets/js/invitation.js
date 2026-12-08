@@ -264,7 +264,13 @@ shareButton.hidden = false;
 shareButton.addEventListener('click', async () => {
   const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) || location.protocol === 'file:';
   const url = isLocal ? event.sourceUrl : location.origin + location.pathname;
-  const data = { title: event.title, text: '2026.12.01 · 07:30 · Gumuda restaurant. Таныг урьж байна.', url };
+  const eventStart = new Date(event.start);
+  const eventDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ulaanbaatar' })
+    .format(eventStart).replaceAll('-', '.');
+  const eventTime = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Ulaanbaatar', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).format(eventStart);
+  const data = { title: event.title, text: `${eventDate} · ${eventTime} · Galaxy Ballroom. Таныг урьж байна.`, url };
   shareStatus.textContent = '';
   shareFallback.hidden = true;
   try {

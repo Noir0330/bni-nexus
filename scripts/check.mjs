@@ -29,7 +29,7 @@ for (const filename of await readdir(path.join(root, 'assets/css'))) {
 }
 const schedule = source.sections[3].text.split('\n').filter(Boolean).slice(1);
 // Nexus timing approved by the user; retain the original source snapshot.
-const scheduleTimeOverrides = { '07:00–08:00': '07:30–08:00', '10:00–11:00': '10:00–11:30' };
+const scheduleTimeOverrides = { '07:00–08:00': '07:30–08:00', '10:00–11:00': '10:00–10:30' };
 for (let index = 0; index < schedule.length; index += 2) {
   const time = scheduleTimeOverrides[schedule[index]] ?? schedule[index];
   const description = index === 0
