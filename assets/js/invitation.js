@@ -124,6 +124,64 @@ function syncCountdown() {
 document.addEventListener('visibilitychange', syncCountdown);
 syncCountdown();
 
+const highlightCarousel = document.querySelector('.program-highlights');
+if (highlightCarousel) {
+  const highlightSlides = [...highlightCarousel.querySelectorAll('figure')];
+  const highlightControls = document.querySelector('.program-highlights-controls');
+  const highlightStatus = highlightControls?.querySelector('[data-highlight-status]');
+  const previousHighlight = highlightControls?.querySelector('[data-highlight-previous]');
+  const nextHighlight = highlightControls?.querySelector('[data-highlight-next]');
+  if (highlightSlides.length > 1 && highlightStatus && previousHighlight && nextHighlight) {
+    let activeHighlight = 0;
+    let swipeStartX = 0;
+    let trackingSwipe = false;
+
+    highlightCarousel.classList.add('is-carousel');
+    highlightCarousel.setAttribute('role', 'region');
+    highlightCarousel.setAttribute('aria-roledescription', 'carousel');
+    highlightCarousel.setAttribute('tabindex', '0');
+    highlightControls.hidden = false;
+
+    function showHighlight(index) {
+      activeHighlight = (index + highlightSlides.length) % highlightSlides.length;
+      highlightSlides.forEach((slide, slideIndex) => {
+        const position = ((slideIndex - activeHighlight + highlightSlides.length + 1) % highlightSlides.length) - 1;
+        slide.dataset.position = String(position);
+        slide.setAttribute('role', 'group');
+        slide.setAttribute('aria-roledescription', 'slide');
+        slide.setAttribute('aria-label', `${slideIndex + 1} / ${highlightSlides.length}`);
+        slide.setAttribute('aria-hidden', String(position !== 0));
+      });
+      highlightStatus.textContent = `${activeHighlight + 1} / ${highlightSlides.length}`;
+    }
+
+    previousHighlight.addEventListener('click', () => showHighlight(activeHighlight - 1));
+    nextHighlight.addEventListener('click', () => showHighlight(activeHighlight + 1));
+    highlightCarousel.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') showHighlight(activeHighlight - 1);
+      else if (event.key === 'ArrowRight') showHighlight(activeHighlight + 1);
+      else if (event.key === 'Home') showHighlight(0);
+      else if (event.key === 'End') showHighlight(highlightSlides.length - 1);
+      else return;
+      event.preventDefault();
+    });
+    highlightCarousel.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+      swipeStartX = event.clientX;
+      trackingSwipe = true;
+      highlightCarousel.setPointerCapture(event.pointerId);
+    });
+    highlightCarousel.addEventListener('pointerup', (event) => {
+      if (!trackingSwipe) return;
+      trackingSwipe = false;
+      const distance = event.clientX - swipeStartX;
+      if (Math.abs(distance) >= 48) showHighlight(activeHighlight + (distance < 0 ? 1 : -1));
+    });
+    highlightCarousel.addEventListener('pointercancel', () => { trackingSwipe = false; });
+    showHighlight(activeHighlight);
+  }
+}
+
 const memberTrack = document.getElementById('members-carousel');
 memberTrack.scrollLeft = 0;
 const memberLoop = document.createElement('div');

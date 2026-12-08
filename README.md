@@ -32,7 +32,7 @@ assets/js/title-morph.js    гарчиг улаан долгионоор түр 
 assets/js/intro-opening.js  товчны долгион, харагдаж буй гарчгийн үсгэн задрал
 assets/js/invitation.js     нээх, countdown, scroll, share үйлдлүүд
 assets/js/event.js          хугацаа, холбоос, calendar үүсгэх функц
-assets/images/             BNI Nexus лого, Nexus-д зориулсан original hero зураг
+assets/images/             BNI Nexus лого, hero зураг, хөтөлбөрийн гурван poster
 assets/mega-visitor-day.ics calendar файл
 scripts/                   local server, validation
 docs/source-data.json       2026-11-27-ны эх сурвалжийн агуулгын snapshot
@@ -108,8 +108,12 @@ Intro-ийн Canvas, typography, нээлтийн хөдөлгөөн тусда�
   бараан улаан poster зохиомж, hero доторх Nexus лого,
   том Manrope + italic Georgia гарчиг → урилгын гол өгүүлбэр → огноо/байршил → нягт countdown.
   Desktop болон mobile дээр эхний viewport-ийн өндөрт бүтнээрээ багтана.
-- Хөтөлбөр: цайвар хуудасны босоо timeline; desktop дээр цаг, тайлбар нь голын
-  шугамын хоёр талд ээлжилж, mobile дээр зүүн шугамын дагуу нэг урсгалаар уншигдана.
+- Хөтөлбөр: гурван илтгэгчийн poster-ийг JS идэвхтэй үед нэг card-deck swipe
+  carousel-оор харуулна; товч, сумтай товчлуур, touch/mouse swipe ажиллана.
+  Reduced motion үед хөдөлгөөнт шилжилтгүй. JavaScript-гүй үед гурван зураг
+  бүгд desktop дээр нэг мөр, mobile дээр нэг баганаар нээлттэй байна.
+  Цайвар хуудасны босоо timeline desktop дээр цаг, тайлбарыг голын шугамын
+  хоёр талд ээлжлүүлж, mobile дээр зүүн шугамын дагуу нэг урсгалаар уншуулна.
 - Гишүүд: хэрэглэгчийн зөвшөөрлөөр Яармагийн 51 түр жишиг зураг, нэр, бизнесийн
   чиглэлийг нэг мөрийн тасралтгүй marquee урсгалаар харуулна. Гарсан card-ийг төгсгөлд
   дахин байрлуулдаг тул урт duplicate layer үүсгэхгүй. Зөвхөн дэлгэцэнд харагдах үед
