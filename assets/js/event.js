@@ -2,7 +2,7 @@ export const event = Object.freeze({
   title: "BNI NEXUS салбарын WEEKLY MEETING",
   start: "2026-12-15T07:30:00+08:00",
   end: "2026-12-15T10:30:00+08:00",
-  location: "Galaxy Ballroom, Хан-уул дүүрэг, 11-р хороо, Гантиг Виллагийн баруун тал Galaxy Complex, 8 давхар",
+  location: "ALPHA MARSHAL RESTAURANT, Циркийн баруун талд TIME CLASSIC TOWER-ийн нэг давхарт",
   sourceUrl: "https://bniyarmag.mn/mega-visitor-day",
 });
 

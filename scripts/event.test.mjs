@@ -18,7 +18,7 @@ test('calendar preserves the exact event time and valid Cyrillic folding', () =>
   assert.ok(unfolded.includes('DTSTART:20261214T233000Z\r\n'));
   assert.ok(unfolded.includes('DTEND:20261215T023000Z\r\n'));
   assert.ok(unfolded.includes(`SUMMARY:${event.title}\r\n`));
-  assert.ok(unfolded.includes('Galaxy Ballroom\\, Хан-уул дүүрэг\\, 11-р хороо\\, Гантиг Виллагийн баруун тал Galaxy Complex\\, 8 давхар'));
+  assert.ok(unfolded.includes('ALPHA MARSHAL RESTAURANT\\, Циркийн баруун талд TIME CLASSIC TOWER-ийн нэг давхарт'));
   assert.ok(result.endsWith('END:VCALENDAR\r\n'));
   for (const line of result.split('\r\n')) assert.ok(Buffer.byteLength(line) <= 75);
 });

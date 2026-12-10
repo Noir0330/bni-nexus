@@ -152,13 +152,13 @@ p + p { margin-top: 18px; }
 .location-address p + p { margin-top: 5px; color: var(--muted); font-size: .875rem; line-height: 1.55; }
 .location-media { position: relative; width: 100%; min-height: 0; overflow: hidden; border: 1px solid #e6b8c03d; border-radius: 3px 3px 0 0; background: #090205; box-shadow: 0 24px 70px #05010245; }
 .location-media::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 65%, #10060859); box-shadow: inset 0 0 0 1px #ffffff0a; }
-.location-media video { display: block; width: 100%; max-width: 320px; height: auto; margin-inline: auto; aspect-ratio: 320 / 568; object-fit: contain; object-position: center; background: #090205; }
+.location-media video { display: block; width: 100%; max-width: 320px; height: auto; margin-inline: auto; aspect-ratio: 720 / 900; object-fit: contain; object-position: center; background: #090205; }
 .location-details { position: relative; display: flex; flex-direction: column; padding: 28px 24px 24px; border-radius: 0 0 3px 3px; background: var(--paper); color: var(--paper-ink); }
 .location-details-kicker { margin-bottom: 6px; color: #a22242; font-size: .6875rem; font-weight: 800; letter-spacing: .18em; }
 .visit-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
 .visit-facts > div { min-width: 0; padding-block: 17px; border-top: 1px solid #3e17251c; }
 .visit-facts .venue-fact, .visit-facts .fee-fact { border-top: 0; }
-.visit-facts .account-fact, .visit-facts .recipient-fact { grid-column: 1 / -1; }
+.visit-facts .member-fee-fact, .visit-facts .account-fact, .visit-facts .recipient-fact { grid-column: 1 / -1; }
 .visit-facts dt { color: var(--paper-muted); font-size: .75rem; font-weight: 650; letter-spacing: .025em; }
 .visit-facts dd { margin-top: 5px; overflow-wrap: anywhere; font-size: .9375rem; font-weight: 550; line-height: 1.45; }
 .visit-facts dd strong { color: #8f1d3b; font-size: 1.35rem; font-weight: 750; letter-spacing: -.025em; }

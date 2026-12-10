@@ -328,7 +328,7 @@ shareButton.addEventListener('click', async () => {
   const eventTime = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Ulaanbaatar', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
   }).format(eventStart);
-  const data = { title: event.title, text: `${eventDate} · ${eventTime} · Galaxy Ballroom. Таныг урьж байна.`, url };
+  const data = { title: event.title, text: `${eventDate} · ${eventTime} · ${event.location}. Таныг урьж байна.`, url };
   shareStatus.textContent = '';
   shareFallback.hidden = true;
   try {
