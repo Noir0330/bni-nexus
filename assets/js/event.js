@@ -1,8 +1,8 @@
 export const event = Object.freeze({
-  title: "BNI NEXUS салбарын WEEKLY MEETING",
-  start: "2026-12-15T07:30:00+08:00",
-  end: "2026-12-15T10:30:00+08:00",
-  location: "ALPHA MARSHAL RESTAURANT, Циркийн баруун талд TIME CLASSIC TOWER-ийн нэг давхарт",
+  title: "BNI NEXUS салбарын WEEKLY MEETING №13",
+  start: "2026-12-22T07:30:00+08:00",
+  end: "2026-12-22T10:30:00+08:00",
+  location: "Gumuda Restaurant, Gumuda Plaza, 12-р давхар, Хавдар судлалын үндэсний төвийн зүүн талд",
   sourceUrl: "https://bniyarmag.mn/mega-visitor-day",
 });
 
@@ -37,7 +37,7 @@ export function foldCalendarLine(line) {
 export function calendarFile(now = new Date()) {
   return [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BNI Nexus Invitation//MN",
-    "CALSCALE:GREGORIAN", "BEGIN:VEVENT", "UID:20261201-bni-nexus-mega-visitor-day",
+    "CALSCALE:GREGORIAN", "BEGIN:VEVENT", "UID:20261222-bni-nexus-meeting-13",
     `DTSTAMP:${calendarDate(now)}`, `DTSTART:${calendarDate(event.start)}`,
     `DTEND:${calendarDate(event.end)}`, `SUMMARY:${calendarText(event.title)}`,
     `LOCATION:${calendarText(event.location)}`, `URL:${event.sourceUrl}`,
